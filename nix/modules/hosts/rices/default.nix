@@ -6,7 +6,7 @@
 			x11
 			dwm
 			ly
-			rill
+			# rill
 			# mango
 			# niri
 			# dusk
