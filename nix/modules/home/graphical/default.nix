@@ -4,6 +4,7 @@
 			obsidian
 			spotify
 			zathura
+			element
 		];
 	};
 }
