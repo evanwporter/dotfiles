@@ -24,6 +24,7 @@
 			inputs.self.modules.nixos.${config.primaryUser}
 			nx
 			bootvine
+			podman
 			# hydra
 		];
 
