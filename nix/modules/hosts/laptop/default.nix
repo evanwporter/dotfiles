@@ -23,6 +23,7 @@
 			gaming
 			inputs.self.modules.nixos.${config.primaryUser}
 			nx
+			bootvine
 			# hydra
 		];
 
