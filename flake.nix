@@ -37,14 +37,14 @@
 		inputs.flake-parts.lib.mkFlake {
 			inherit inputs;
 			specialArgs = {
-				packagesDir = ./packages/pkgs;
-				modulesDir = ./packages/nixos;
-				dotfilesRoot = ./..;
-				resourcesDir = ./resources;
+				packagesDir = ./nix/packages/pkgs;
+				modulesDir = ./nix/packages/nixos;
+				dotfilesRoot = ./.;
+				resourcesDir = ./nix/resources;
 			};
 		}
 		# This returns a NixOS module; with only the imports key
 		# and the value is a list of every .nix file
 		# nix eval --expr "(builtins.getFlake \"path:$PWD\").inputs.import-tree ./modules {}" --impure(inputs.import-tree ./modules);
-		(inputs.import-tree ./modules);
+		(inputs.import-tree ./nix/modules);
 }
