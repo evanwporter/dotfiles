@@ -47,7 +47,22 @@ in {
 						system = "x86_64-linux";
 						config.allowUnfree = true;
 					};
-				modules = [inputs.self.modules.homeManager.${config.primaryUser}];
+				modules = [
+					inputs.self.modules.homeManager.${config.primaryUser}
+					({
+							lib,
+							pkgs,
+							...
+						}: {
+							home = {
+								username = lib.mkForce "eporter";
+								homeDirectory = lib.mkForce "/nvme1/home/eporter";
+							};
+							programs.git.settings = {
+								http.sslCAInfo = lib.mkForce "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+							};
+						})
+				];
 				extraSpecialArgs = {inherit resourcesDir;};
 			};
 	};
