@@ -15,8 +15,14 @@
 	};
 
 	perSystem = {pkgs, ...}: let
+		neovim = inputs.self.homeConfigurations."${config.primaryUser}".config.dotfiles.neovim.finalPackage;
 		neovimDev = inputs.self.homeConfigurations."${config.primaryUser}".config.dotfiles.neovim.finalPackage.devMode;
 	in {
+		packages.neovim = neovim;
+		apps.neovim = {
+			type = "app";
+			program = "${neovim}/bin/nvim";
+		};
 		packages.neovim-dev = neovimDev;
 		apps.neovim-dev = {
 			type = "app";
