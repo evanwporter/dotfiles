@@ -4,6 +4,8 @@
 		lib,
 		...
 	}: {
+		home.sessionVariables.SHELL = "${pkgs.fish}/bin/fish";
+
 		programs.fish = {
 			enable = true;
 			plugins = with pkgs.fishPlugins; [
