@@ -26,16 +26,29 @@ in {
 		};
 	};
 
-	flake.homeConfigurations.${config.primaryUser} =
-		inputs.home-manager.lib.homeManagerConfiguration {
-			pkgs =
-				import inputs.nixpkgs {
-					system = "x86_64-linux";
-					config.allowUnfree = true;
+	flake.homeConfigurations = {
+		${config.primaryUser} =
+			inputs.home-manager.lib.homeManagerConfiguration {
+				pkgs =
+					import inputs.nixpkgs {
+						system = "x86_64-linux";
+						config.allowUnfree = true;
+					};
+				modules = [inputs.self.modules.homeManager.${config.primaryUser}];
+				extraSpecialArgs = {
+					inherit resourcesDir;
 				};
-			modules = [inputs.self.modules.homeManager.${config.primaryUser}];
-			extraSpecialArgs = {
-				inherit resourcesDir;
 			};
-		};
+
+		wookie =
+			inputs.home-manager.lib.homeManagerConfiguration {
+				pkgs =
+					import inputs.nixpkgs {
+						system = "x86_64-linux";
+						config.allowUnfree = true;
+					};
+				modules = [inputs.self.modules.homeManager.${config.primaryUser}];
+				extraSpecialArgs = {inherit resourcesDir;};
+			};
+	};
 }
