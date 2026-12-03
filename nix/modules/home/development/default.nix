@@ -5,7 +5,6 @@
 }: {
 	flake.modules.homeManager.development = {
 		imports = [
-			inputs.self.modules.homeManager.cli
 			inputs.self.modules.homeManager.direnv
 			inputs.self.modules.homeManager.git
 			inputs.self.modules.homeManager.neovim

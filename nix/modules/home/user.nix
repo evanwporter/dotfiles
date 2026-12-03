@@ -19,7 +19,7 @@ in {
 	flake.modules.homeManager.${config.primaryUser} = {...}: {
 		# evanp could be multiple users on multiple systems so we only import the stuff
 		# we know that we want availalable on every system for every user named evanp
-		imports = with inputs.self.modules.homeManager; [home-default shell development];
+		imports = with inputs.self.modules.homeManager; [home-default shell development cli];
 		home = {
 			inherit homeDirectory;
 			username = "${config.primaryUser}";
