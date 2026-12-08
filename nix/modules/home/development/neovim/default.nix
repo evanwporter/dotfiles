@@ -85,15 +85,12 @@
 
 		nixNeovim =
 			inputs.mnw.lib.wrap pkgs {
-				neovim =
-					inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (oldAttrs: {
-							patches =
-								(oldAttrs.patches or [])
-								++ [
-									./dashboard.patch
-								];
-						});
-				luaFiles = [(nvimConfig + "/init.lua")];
+				neovim = pkgs.neovim-unwrapped;
+				initLua = ''
+					vim.opt.rtp:prepend("${nvimConfig}")
+					package.path = "${nvimConfig}/lua/?.lua;" .. "${nvimConfig}/lua/?/init.lua;" .. package.path
+					dofile("${nvimConfig}/init.lua")
+				'';
 				wrapperArgs = [
 					# Available only to Neovim and processes it launches.
 					"--prefix"

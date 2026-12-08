@@ -60,6 +60,7 @@ in {
 							};
 							programs.git.settings = {
 								http.sslCAInfo = lib.mkForce "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+								credential.helper = "store";
 							};
 						})
 				];
