@@ -59,7 +59,7 @@
 			lua-language-server
 			stylua
 			nixd
-			alejandra
+			nixfmt
 			pyrefly
 			rust-analyzer
 			neocmakelsp
