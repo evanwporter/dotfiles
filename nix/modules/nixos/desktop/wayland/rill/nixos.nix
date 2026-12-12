@@ -27,7 +27,7 @@
 				${pkgs.dbus}/bin/dbus-update-activation-environment --systemd \
 				    WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP
 				${pkgs.systemd}/bin/systemctl --user start rill-session.target
-				${pkgs.channel}/bin/channel & exec /home/evanp/rill/zig-out/bin/rill
+				${pkgs.river-channel}/bin/channel & exec /home/evanp/rill/zig-out/bin/rill
 			'';
 
 		rillSession =
@@ -89,7 +89,7 @@
 			wlr-randr
 			rill
 			rillSession
-			channel
+			river-channel
 		];
 
 		xdg.portal = {
