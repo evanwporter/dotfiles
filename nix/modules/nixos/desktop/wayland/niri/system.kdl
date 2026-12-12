@@ -9,9 +9,9 @@ animations {
     off
 }
 
-window-rule {
-    open-fullscreen true
-}
+// window-rule {
+//     open-fullscreen true
+// }
 
 // Make the desktop and applications slightly larger than at scale 1.
 output "*" {
