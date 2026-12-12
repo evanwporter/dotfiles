@@ -5,6 +5,7 @@
 			terminal
 			x11
 			dwm
+			niri
 			ly
 		];
 		terminal.default = "st";
