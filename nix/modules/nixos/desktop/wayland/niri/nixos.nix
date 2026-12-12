@@ -15,6 +15,7 @@
 			swayidle
 			swaybg
 			swaylock
+			wl-clipboard
 			xwayland-satellite
 		];
 	};
