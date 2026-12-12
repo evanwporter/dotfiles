@@ -1,5 +1,5 @@
-{...}: {
-	imports = [
-		./xidlehook.nix
-	];
+{ ... }: {
+    imports = [
+        ./xidlehook.nix
+    ];
 }

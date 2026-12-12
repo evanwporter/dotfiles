@@ -1,4 +1,4 @@
 {
-    "packages": import ./pkgs;
-    "modules": import ./nixos;
+    packages = import ./pkgs;
+    modules = import ./nixos;
 }
