@@ -162,6 +162,7 @@
 						yuck-vim
 						transparent-nvim
 						todo-comments-nvim
+                        lean-nvim
 					];
 
 					optAttrs = {
