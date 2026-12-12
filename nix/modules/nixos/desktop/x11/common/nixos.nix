@@ -41,10 +41,8 @@
 
             services.xserver = {
                 enable = true;
-                # Scale X11 applications and Xft-rendered bars for the laptop's HiDPI
-                # display. Firefox and kitty both honor the X server DPI.
-                # TODO: Put this in the laptop config file
-                dpi = 192;
+                # Use standard DPI for the external 1080p display.
+                dpi = 96;
                 xkb.layout = "us";
             };
 
@@ -54,12 +52,7 @@
             };
 
             environment.sessionVariables = {
-                # GTK 3/4: 2× UI, while avoiding 4× text with the 192-DPI X server.
-                # GDK_SCALE = "2";
-                # GDK_DPI_SCALE = "0.5";
-                # Qt already derives the appropriate scale from the X server's 192 DPI.
-                # An additional forced multiplier makes Qt clients such as Flameshot huge.
-                XCURSOR_SIZE = "60";
+                XCURSOR_SIZE = "24";
             };
 
             environment.etc."slock/bg.png".source = lockscreenBackground;

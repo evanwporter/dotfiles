@@ -5,15 +5,14 @@
         dconf.enable = false;
         gtk.enable = true;
         gtk.colorScheme = "dark";
-        xresources.properties."Xft.dpi" = 192;
+        xresources.properties."Xft.dpi" = 96;
 
         home.pointerCursor = {
             enable = true;
             name = "Adwaita";
             package = pkgs.adwaita-icon-theme;
-            # Keep GTK clients (notably Firefox) in sync with XCURSOR_SIZE in the
-            # HiDPI DWM session.
-            size = 60;
+            # Keep GTK clients in sync with XCURSOR_SIZE.
+            size = 24;
             gtk.enable = true;
             x11.enable = true;
         };
