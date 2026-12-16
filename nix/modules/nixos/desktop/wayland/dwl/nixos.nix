@@ -74,7 +74,7 @@
             environment.systemPackages =
                 with pkgs;
                 [
-                    bemenu
+                    wmenu
                     brightnessctl
                     foot
                     fuzzel
