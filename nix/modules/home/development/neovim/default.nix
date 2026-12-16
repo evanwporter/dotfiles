@@ -84,28 +84,27 @@
                 zls
             ];
 
-            nixNeovim = inputs.mnw.lib.wrap pkgs {
-                neovim =
-                    inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-                        (oldAttrs: {
-                            patches = (oldAttrs.patches or [ ]) ++ [
-                                ./dashboard.patch
-                            ];
-                        });
-                luaFiles = [ (nvimConfig + "/init.lua") ];
-                wrapperArgs = [
-                    # Available only to Neovim and processes it launches.
-                    "--prefix"
-                    "PATH"
-                    ":"
-                    "${lib.makeBinPath extraPackages}"
-                    "--set"
-                    "NVIM_TREESITTER_PARSERS"
-                    "${treesitterParsers}"
-                    # "--set"
-                    # "CODELLDB_PATH"
-                    # "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb"
-                ];
+		nixNeovim =
+			inputs.mnw.lib.wrap pkgs {
+				neovim = pkgs.neovim-unwrapped;
+				initLua = ''
+					vim.opt.rtp:prepend("${nvimConfig}")
+					package.path = "${nvimConfig}/lua/?.lua;" .. "${nvimConfig}/lua/?/init.lua;" .. package.path
+					dofile("${nvimConfig}/init.lua")
+				'';
+				wrapperArgs = [
+					# Available only to Neovim and processes it launches.
+					"--prefix"
+					"PATH"
+					":"
+					"${lib.makeBinPath extraPackages}"
+					"--set"
+					"NVIM_TREESITTER_PARSERS"
+					"${treesitterParsers}"
+					# "--set"
+					# "CODELLDB_PATH"
+					# "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb"
+				];
 
                 plugins = {
                     start = with pkgs.vimPlugins; [
