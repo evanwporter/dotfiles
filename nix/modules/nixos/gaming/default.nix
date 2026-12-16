@@ -1,5 +1,5 @@
-{inputs, ...}: {
-	flake.modules.nixos.gaming = {
-		imports = [inputs.self.modules.nixos.steam];
-	};
+{ inputs, ... }: {
+    flake.modules.nixos.gaming = {
+        imports = [ inputs.self.modules.nixos.steam ];
+    };
 }

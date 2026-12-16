@@ -20,7 +20,7 @@ return {
                 json5 = { "prettier" },
                 yaml = { "prettier" },
 
-                nix = { "alejandra" },
+                nix = { "nixfmt" },
 
                 -- cmake = { "cmake_format" },
 
@@ -42,15 +42,13 @@ return {
                 prettier = {
                     prepend_args = { "--tab-width", "4" },
                 },
-                alejandra = {
-                    command = "alejandra",
-                    args = {
-                        "--experimental-config",
-                        vim.fn.expand("~/.config/alejandra/alejandra.toml"),
-                    },
-                    xmlstarlet = {
-                        args = { "fo", "--indent-tab" },
-                    },
+                nixfmt = {
+                    prepend_args = function(_, ctx)
+                        return { "--indent", tostring(vim.bo[ctx.buf].shiftwidth) }
+                    end,
+                },
+                xmlstarlet = {
+                    args = { "fo", "--indent-tab" },
                 },
             },
 

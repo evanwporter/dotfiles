@@ -1,8 +1,8 @@
 {
-	flake.modules.homeManager.atuin = {
-		programs.atuin = {
-			enable = true;
-			enableFishIntegration = true;
-		};
-	};
+    flake.modules.homeManager.atuin = {
+        programs.atuin = {
+            enable = true;
+            enableFishIntegration = true;
+        };
+    };
 }

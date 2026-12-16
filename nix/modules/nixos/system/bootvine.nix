@@ -1,7 +1,7 @@
 {
-	flake.modules.nixos.bootvine = {
-		services.bootvine = {
-			enable = true;
-		};
-	};
+    flake.modules.nixos.bootvine = {
+        services.bootvine = {
+            enable = true;
+        };
+    };
 }

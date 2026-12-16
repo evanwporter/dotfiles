@@ -1,7 +1,7 @@
-{...}: {
-	flake.modules.homeManager.dunst = {...}: {
-		xdg.configFile.dunst = {
-			source = ./config;
-		};
-	};
+{ ... }: {
+    flake.modules.homeManager.dunst = { ... }: {
+        xdg.configFile.dunst = {
+            source = ./config;
+        };
+    };
 }

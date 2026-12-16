@@ -21,13 +21,6 @@ vim.lsp.config("nixd", {
                     expr = "(builtins.getFlake (toString ./.)).nixosConfigurations.laptop.options.home-manager.users.type.getSubOptions []",
                 },
             },
-            -- formatting = {
-            --     command = {
-            --         "alejandra",
-            --         "--experimental-config",
-            --         vim.fn.expand("~/.config/alejandra/alejandra.toml"),
-            --     },
-            -- },
         },
     },
 })
