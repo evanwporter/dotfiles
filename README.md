@@ -12,3 +12,14 @@
 | Shell                 | [fish](https://fishshell.com/)                        |
 | Bar                   | [dwmblocks](https://github.com/evanwporter/dwmblocks) |
 
+
+# Wayland
+
+
+| Program               | Name                                                  |
+| :-------------------- | :-----------------------------------------------------|
+| Window Manager        | [dwl](https://github.com/evanwporter/dwl/tree/configured)| 
+| Terminal Emulator     | [kitty](https://github.com/kovidgoyal/kitty/)         |
+| Program Launcher      | [dmenu-wayland](https://github.com/nyyManni/dmenu-wayland)|
+| Bar                   | [dwmblocks](https://github.com/evanwporter/dwmblocks) |
+
