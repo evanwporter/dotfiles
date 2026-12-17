@@ -1,0 +1,15 @@
+--- a/dmenu.c
++++ b/dmenu.c
+@@ -503,8 +503,10 @@ match(void) {
+ 
+ 	leftmost = matches;
+ 
+-    if(returnearly && !curr->right) {
+-        /* handle_return(curr->text); */
++    if(returnearly && curr && !curr->right) {
++        fputs(curr->text, stdout);
++        fflush(stdout);
++        exit(EXIT_SUCCESS);
+     }
+ }
+ size_t
