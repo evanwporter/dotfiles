@@ -22,11 +22,11 @@
 
                 				# Updates the activation environment with the system variables that
                 				# were presumably set by river
-                				# https://dbus.freedesktop.org/doc/dbus-update-activation-environment.1.html?utm_source=chatgpt.com
-                				${pkgs.dbus}/bin/dbus-update-activation-environment --systemd \
+                				# https://dbus.freedesktop.org/doc/dbus-update-activation-environment.1.html 
+                                ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd \
                 				    WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP
                 				${pkgs.systemd}/bin/systemctl --user start rill-session.target
-                				${pkgs.river-channel}/bin/channel & exec /home/evanp/rill/zig-out/bin/rill
+                                ${pkgs.river-channel}/bin/channel & exec ${lib.getExe rill}
                 			'';
 
             rillSession = pkgs.writeShellScriptBin "rill-session" ''
