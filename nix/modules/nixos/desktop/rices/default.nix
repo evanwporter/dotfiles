@@ -5,7 +5,7 @@
             terminal
             x11
             dwm
-            mango
+            dwl
             ly
         ];
         terminal.default = "st";
