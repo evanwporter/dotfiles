@@ -1,6 +1,6 @@
 -- Rill publishes one status file and command socket per Wayland session.
 local function command(verb, output, workspace, window)
-    local argv = { noctalia.expandPath("~/rill/zig-out/bin/rill"), "msg", verb,
+    local argv = { "rill", "msg", verb,
         tostring(output.index), tostring(workspace.number) }
     if window then table.insert(argv, tostring(window)) end
     noctalia.runAsync(argv, function(result)
