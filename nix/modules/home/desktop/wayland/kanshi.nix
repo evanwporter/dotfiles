@@ -16,6 +16,11 @@
                                 status = "enable";
                                 scale = 1.0;
                             }
+                            {
+                                criteria = "Lenovo Group Limited M14 V90BVCTM";
+                                status = "enable";
+                                scale = 1.25;
+                            }
                         ];
                     };
                 }
