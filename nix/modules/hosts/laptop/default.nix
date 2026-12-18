@@ -27,6 +27,7 @@
             bootvine
             podman
             bluetooth
+            printing
             # hydra
         ];
 
