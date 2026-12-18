@@ -26,6 +26,7 @@
             nx
             bootvine
             podman
+            bluetooth
             # hydra
         ];
 
