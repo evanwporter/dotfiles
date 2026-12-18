@@ -11,10 +11,15 @@
                                 criteria = "eDP-1";
                                 status = "disable";
                             }
+                            # {
+                            #     criteria = "DP-1";
+                            #     status = "enable";
+                            #     scale = 1.0;
+                            # }
                             {
-                                criteria = "DP-1";
+                                criteria = "Lenovo Group Limited M14 V90BVCTM";
                                 status = "enable";
-                                scale = 1.0;
+                                scale = 1.25;
                             }
                         ];
                     };
